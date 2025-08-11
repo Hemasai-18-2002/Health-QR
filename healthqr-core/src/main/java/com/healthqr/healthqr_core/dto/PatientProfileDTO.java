@@ -7,6 +7,7 @@ import com.healthqr.healthqr_core.model.EmergencyContact;
 import java.util.List;
 
 public class PatientProfileDTO {
+
     private User user;
     private MedicalProfile medicalProfile;
     private List<EmergencyContact> emergencyContacts;

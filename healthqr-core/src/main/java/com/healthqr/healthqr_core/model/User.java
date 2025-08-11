@@ -1,9 +1,9 @@
 package com.healthqr.healthqr_core.model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
-import java.sql.Time;
 import java.time.LocalDateTime;
 
 @Entity
@@ -24,12 +24,18 @@ public class User {
     private String password;
 
     @Column(name = "enabled")
-    private boolean enabled;
+    boolean enabled;
 
-    @Column(name = "created_at")
+
+
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS")
     private LocalDateTime createdAt;
 
-    MedicalProfile medicalProfile;
+
+
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    @JsonManagedReference
+    private MedicalProfile medicalProfile;
 
     public User() {}
 
@@ -39,6 +45,7 @@ public class User {
         this.email = email;
         this.password = password;
         this.enabled = enabled;
+
         this.createdAt = createdAt;
     }
 
@@ -58,7 +65,7 @@ public class User {
     public boolean isEnabled() { return enabled; }
     public void setEnabled(boolean enabled) { this.enabled = enabled; }
 
-    Time getCreatedAt() { return createdAt; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 
     public MedicalProfile getMedicalProfile() { return medicalProfile; }

@@ -1,9 +1,10 @@
 package com.healthqr.healthqr_core.model;
 
-import com.fasterxml.jackson.annotation.JsonDate;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import jakarta.persistence.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -39,8 +40,12 @@ public class MedicalProfile {
     @Column(name = "notes", columnDefinition = "TEXT")
     private String notes;
 
-    @Column(name = "last_updated")
+
+
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS")
     private LocalDateTime lastUpdated;
+
+
 
     @OneToOne
     @JoinColumn(name = "user_id", nullable = false)
@@ -82,7 +87,7 @@ public class MedicalProfile {
     public void setGender(String gender) { this.gender = gender; }
 
     public String getBloodGroup() { return bloodGroup; }
-   (String bloodGroup) { this.bloodGroup = bloodGroup; }
+    public void setBloodGroup(String bloodGroup) { this.bloodGroup = bloodGroup; }
 
     public String getChronicDiseases() { return chronicDiseases; }
     public void setChronicDiseases(String chronicDiseases) { this.chronicDiseases = chronicDiseases; }
